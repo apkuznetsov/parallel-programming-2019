@@ -27,7 +27,7 @@ public class SequentialFindingPrimes {
     private static boolean isPrime(int number, ArrayList<Integer> primesBeforeNumber) {
 
         /* если проверяемое число состоит хотя бы из двух множителей,
-         * то ни одно из них не может превышать двоичный корень: */
+         * то ни одно из них не может превышать квадратный корень: */
         double sqrtedNumber = Math.sqrt(number);
 
         for (int prime : primesBeforeNumber) {

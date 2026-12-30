@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace lab
 {
@@ -25,7 +25,7 @@ namespace lab
 
             for (int y = 0; y < rowsNum; y++)
                 for (int x = 0; x < colsNum; x++)
-                    arr[y, x] = rand.Next();
+                    arr[y, x] = rand.NextDouble();
 
             return arr;
         }
@@ -38,7 +38,7 @@ namespace lab
 
             for (int y = 0; y < rowsNum; y++)
                 for (int x = 0; x < colsNum; x++)
-                    arr[y, x] = rand.Next();
+                    arr[y, x] = (float)rand.NextDouble();
 
             return arr;
         }
@@ -63,18 +63,32 @@ namespace lab
             return resArr;
         }
 
-        public static void Transpose(int[,] arr)
+        public static int[,] MultByTransposeMethod(int[,] arr1, int[,] arr2)
         {
-            int temp;
-            for (int i = 0; i < arr.GetLength(0); i++)
-            {
-                for (int j = 0; j < i; j++)
+            int rowsNumArr1 = arr1.GetLength(0);
+            int colsNumArr1 = arr1.GetLength(1);
+            int rowsNumArr2 = arr2.GetLength(0);
+            int colsNumArr2 = arr2.GetLength(1);
+
+            // транспонируем B: строки BT равны столбцам B — умножение идёт
+            // построчными скалярными произведениями (CACHE-дружественный проход):
+            int[,] bT = new int[colsNumArr2, rowsNumArr2];
+            for (int k = 0; k < rowsNumArr2; k++)
+                for (int j = 0; j < colsNumArr2; j++)
+                    bT[j, k] = arr2[k, j];
+
+            int[,] resArr = new int[rowsNumArr1, colsNumArr2];
+
+            for (int i = 0; i < rowsNumArr1; i++)
+                for (int j = 0; j < colsNumArr2; j++)
                 {
-                    temp = arr[i, j];
-                    arr[i, j] = arr[j, i];
-                    arr[j, i] = temp;
+                    int sum = 0;
+                    for (int k = 0; k < colsNumArr1; k++)
+                        sum += arr1[i, k] * bT[j, k];
+                    resArr[i, j] = sum;
                 }
-            }
+
+            return resArr;
         }
     }
 }

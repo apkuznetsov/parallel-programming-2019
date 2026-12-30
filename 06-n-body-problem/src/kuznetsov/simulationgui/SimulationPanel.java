@@ -34,7 +34,6 @@ class SimulationPanel extends JPanel implements ActionListener {
     @Override
     public void paintComponent(Graphics gr) {
         super.paintComponent(gr);
-        simulation.compute();
         drawPoints(gr);
     }
 
@@ -47,6 +46,7 @@ class SimulationPanel extends JPanel implements ActionListener {
         }
 
         consumedMillis += timer.getDelay();
+        simulation.compute();
         repaint();
     }
 

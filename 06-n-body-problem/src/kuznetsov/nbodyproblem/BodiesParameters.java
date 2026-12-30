@@ -1,21 +1,21 @@
-package kuznetsov.nobodyproblem;
+package kuznetsov.nbodyproblem;
 
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_BODIES_NUM;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_BODY_MASS;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_DELTA_TIME;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_DURATION_MILLIS;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_ERROR_DISTANCE;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_HEIGHT;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_THREADS_NUM;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MAX_WIDTH;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_BODIES_NUM;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_BODY_MASS;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_DELTA_TIME;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_DURATION_MILLIS;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_ERROR_DISTANCE;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_HEIGHT;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_THREADS_NUM;
-import static kuznetsov.nobodyproblem.BodiesParametersDefaults.MIN_WIDTH;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_BODIES_NUM;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_BODY_MASS;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_DELTA_TIME;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_DURATION_MILLIS;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_ERROR_DISTANCE;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_HEIGHT;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_THREADS_NUM;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MAX_WIDTH;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_BODIES_NUM;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_BODY_MASS;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_DELTA_TIME;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_DURATION_MILLIS;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_ERROR_DISTANCE;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_HEIGHT;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_THREADS_NUM;
+import static kuznetsov.nbodyproblem.BodiesParametersDefaults.MIN_WIDTH;
 
 public record BodiesParameters(
         int n, double m, int dt, double eps, int width, int height, int durationMillis, int threadsNum) {

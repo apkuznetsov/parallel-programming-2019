@@ -1,4 +1,4 @@
-﻿using lab.Tests;
+using lab.Tests;
 using System;
 
 namespace lab
@@ -14,7 +14,8 @@ namespace lab
             TestingDoubleBlockMethod();
             TestingFloatBlockMethod();
 
-            Console.ReadKey();
+            if (!Console.IsInputRedirected)
+                Console.ReadKey();
         }
 
         private static void TestingClassicMethod()

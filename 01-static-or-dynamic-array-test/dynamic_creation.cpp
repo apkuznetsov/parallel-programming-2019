@@ -1,113 +1,89 @@
-#include <iostream>
-#include <stdio.h>
-#include <math.h>
-#include <conio.h>
-#include <windows.h>
-#include <time.h>
+#include <chrono>
 #include <cstdlib>
-#include <iomanip>
-#pragma intrinsic(__rdtsc)
-#define _USE_MATH_DEFINES
-using namespace std;
+#include <iostream>
 
-int test_dynamic_int() {
-	const int ARR_SIZE = 40000;
-
-	const double MY_PROCESSOR_CLOCKS_PER_SEC = 1800000000;
-	unsigned __int64 time1 = 0;
-	unsigned __int64 time2 = 0;
-
-	int* a = new int[ARR_SIZE];
-	int* b = new int[ARR_SIZE];
-	int* c = new int[ARR_SIZE];
-
-	for (int i = 0; i < ARR_SIZE; i++)
-		a[i] = rand();
-
-	for (int i = 0; i < ARR_SIZE; i++)
-		b[i] = rand();
-
-	time1 = __rdtsc();
-
-	for (int i = 0; i < ARR_SIZE; i++)
-		c[i] = a[i] + b[i];
-
-	time2 = __rdtsc();
-
-	double time = (time2 - time1) / MY_PROCESSOR_CLOCKS_PER_SEC;
-	cout << time << endl;
-
-	delete[] a;
-	delete[] b;
-	delete[] c;
-
-	return 0;
+static double elapsed_sec(const std::chrono::steady_clock::time_point& start) {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
 }
 
-int test_dynamic_float() {
-	const int ARR_SIZE = 40000;
+static void test_dynamic_int() {
+    const int ARR_SIZE = 40000;
 
-	const double MY_PROCESSOR_CLOCKS_PER_SEC = 1800000000;
-	unsigned __int64 time1 = 0;
-	unsigned __int64 time2 = 0;
+    int* a = new int[ARR_SIZE];
+    int* b = new int[ARR_SIZE];
+    int* c = new int[ARR_SIZE];
 
-	float* a = new float[ARR_SIZE];
-	float* b = new float[ARR_SIZE];
-	float* c = new float[ARR_SIZE];
+    for (int i = 0; i < ARR_SIZE; i++)
+        a[i] = rand();
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		a[i] = static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
+    for (int i = 0; i < ARR_SIZE; i++)
+        b[i] = rand();
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		b[i] = static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
+    auto start = std::chrono::steady_clock::now();
 
-	time1 = __rdtsc();
+    for (int i = 0; i < ARR_SIZE; i++)
+        c[i] = a[i] + b[i];
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		c[i] = a[i] + b[i];
+    std::cout << "int (dynamic):   " << elapsed_sec(start) << " s" << std::endl;
 
-	time2 = __rdtsc();
-
-	double time = (time2 - time1) / MY_PROCESSOR_CLOCKS_PER_SEC;
-	cout << time << endl;
-
-	delete[] a;
-	delete[] b;
-	delete[] c;
-
-	return 0;
+    delete[] a;
+    delete[] b;
+    delete[] c;
 }
 
-int test_dynamic_double() {
-	const int ARR_SIZE = 40000;
+static void test_dynamic_float() {
+    const int ARR_SIZE = 40000;
 
-	const double MY_PROCESSOR_CLOCKS_PER_SEC = 1800000000;
-	unsigned __int64 time1 = 0;
-	unsigned __int64 time2 = 0;
+    float* a = new float[ARR_SIZE];
+    float* b = new float[ARR_SIZE];
+    float* c = new float[ARR_SIZE];
 
-	double* a = new double[ARR_SIZE];
-	double* b = new double[ARR_SIZE];
-	double* c = new double[ARR_SIZE];
+    for (int i = 0; i < ARR_SIZE; i++)
+        a[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		a[i] = rand() / RAND_MAX;
+    for (int i = 0; i < ARR_SIZE; i++)
+        b[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		b[i] = rand() / RAND_MAX;
+    auto start = std::chrono::steady_clock::now();
 
-	time1 = __rdtsc();
+    for (int i = 0; i < ARR_SIZE; i++)
+        c[i] = a[i] + b[i];
 
-	for (int i = 0; i < ARR_SIZE; i++)
-		c[i] = a[i] + b[i];
+    std::cout << "float (dynamic): " << elapsed_sec(start) << " s" << std::endl;
 
-	time2 = __rdtsc();
+    delete[] a;
+    delete[] b;
+    delete[] c;
+}
 
-	double time = (time2 - time1) / MY_PROCESSOR_CLOCKS_PER_SEC;
-	cout << time << endl;
+static void test_dynamic_double() {
+    const int ARR_SIZE = 40000;
 
-	delete[] a;
-	delete[] b;
-	delete[] c;
+    double* a = new double[ARR_SIZE];
+    double* b = new double[ARR_SIZE];
+    double* c = new double[ARR_SIZE];
 
-	return 0;
+    for (int i = 0; i < ARR_SIZE; i++)
+        a[i] = static_cast<double>(rand()) / RAND_MAX;
+
+    for (int i = 0; i < ARR_SIZE; i++)
+        b[i] = static_cast<double>(rand()) / RAND_MAX;
+
+    auto start = std::chrono::steady_clock::now();
+
+    for (int i = 0; i < ARR_SIZE; i++)
+        c[i] = a[i] + b[i];
+
+    std::cout << "double (dynamic): " << elapsed_sec(start) << " s" << std::endl;
+
+    delete[] a;
+    delete[] b;
+    delete[] c;
+}
+
+int main() {
+    test_dynamic_int();
+    test_dynamic_float();
+    test_dynamic_double();
+    return 0;
 }

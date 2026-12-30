@@ -2,35 +2,30 @@ public class SequentialMain {
 
     public static void main(String[] args) {
 
-        final int[] arrayA = new int[Main.ARR_SIZE];
-        final int[] arrayB = new int[arrayA.length];
-        int[] buffer = new int[Main.BUF_SIZE];
+        final int arrSize = args.length > 0 ? Integer.parseInt(args[0]) : Main.DEFAULT_ARR_SIZE;
+        final int bufSize = args.length > 1 ? Integer.parseInt(args[1]) : Main.DEFAULT_BUF_SIZE;
+
+        final int[] arrayA = new int[arrSize];
+        final int[] arrayB = new int[arrSize];
+        final int[] buffer = new int[bufSize];
 
         for (int i = 0; i < arrayA.length; i++) {
             arrayA[i] = i;
         }
 
-        int leftIndex = 0;
-        int elementsNumToWrite = buffer.length;
-
         final long start = System.currentTimeMillis();
 
-        while (leftIndex + elementsNumToWrite <= arrayA.length) {
+        int leftIndex = 0;
+        while (leftIndex < arrayA.length) {
+            final int chunk = Math.min(buffer.length, arrayA.length - leftIndex);
 
             // запись в буфер:
-            if (elementsNumToWrite >= 0) {
-                System.arraycopy(arrayA, leftIndex, buffer, 0, elementsNumToWrite);
-            }
+            System.arraycopy(arrayA, leftIndex, buffer, 0, chunk);
 
             // перезапись из буфера в массив B:
-            if (elementsNumToWrite >= 0) {
-                System.arraycopy(buffer, 0, arrayB, leftIndex, elementsNumToWrite);
-            }
+            System.arraycopy(buffer, 0, arrayB, leftIndex, chunk);
 
-            leftIndex += buffer.length;
-            if (leftIndex + buffer.length > arrayA.length) {
-                elementsNumToWrite = arrayA.length - leftIndex;
-            }
+            leftIndex += chunk;
         }
 
         final long finish = System.currentTimeMillis();

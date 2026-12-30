@@ -20,6 +20,7 @@ public class SimulationFrame extends JFrame {
             public void windowClosing(WindowEvent e) {
                 Timer timer = panel.timer();
                 timer.stop();
+                simulation.shutdown();
             }
         });
 

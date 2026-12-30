@@ -7,4 +7,5 @@
     <bodiesNum>500</bodiesNum>
     <bodyMass>1e10</bodyMass>
     <errorDistance>1e2</errorDistance>
+    <threadsNum>4</threadsNum>
 </settings>

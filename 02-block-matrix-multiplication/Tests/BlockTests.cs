@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace lab.Tests
 {
@@ -18,7 +18,7 @@ namespace lab.Tests
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
 
-                IntBlockArrays.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
+                BlockArrays<int>.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
 
                 stopwatch.Stop();
 
@@ -40,7 +40,7 @@ namespace lab.Tests
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
 
-                DoubleBlockArrays.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
+                BlockArrays<double>.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
 
                 stopwatch.Stop();
 
@@ -62,7 +62,7 @@ namespace lab.Tests
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
 
-                FloatBlockArrays.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
+                BlockArrays<float>.MultByBlockMethod(arr1, arr2, testBlockSizes[index], arr1.GetLength(0), 0, 0, 0, 0);
 
                 stopwatch.Stop();
 

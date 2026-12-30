@@ -1,6 +1,6 @@
 package kuznetsov.nbodyproblemgui;
 
-import kuznetsov.nobodyproblem.BodiesParameters;
+import kuznetsov.nbodyproblem.BodiesParameters;
 
 import java.io.IOException;
 import java.nio.file.Files;
