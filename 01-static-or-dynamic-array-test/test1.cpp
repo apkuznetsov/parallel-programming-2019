@@ -1,52 +1,42 @@
-#include <iostream>
-#include <stdio.h>
-#include <math.h>
-#include <conio.h>
-#include <windows.h>
-#include <time.h>
+#include <chrono>
+#include <cmath>
 #include <cstdlib>
-#include <iomanip>
-#pragma intrinsic(__rdtsc)
-#define _USE_MATH_DEFINES
+#include <iostream>
 
-using namespace std;
-
-double generate_a() {
-	return  (double)rand() / (double)RAND_MAX * (6.28);
+static double generate_a() {
+    return static_cast<double>(rand()) / RAND_MAX * 6.28;
 }
 
-double generate_x() {
-	return rand() % 100;
+static double generate_x() {
+    return rand() % 100;
 }
 
-void calc_expressions() {
-	double a = generate_a();
-	double x = generate_x();
-	double y = generate_x();
-	double sin_a = sin(a);
-	double cos_a = cos(a);
+// sink защищает вычисления от мёртвого кода (DCE) при -O2:
+static void calc_expressions(volatile double& sink) {
+    double a = generate_a();
+    double x = generate_x();
+    double y = generate_x();
+    double sin_a = sin(a);
+    double cos_a = cos(a);
 
-	double t1 = sin_a * x + cos_a * y;
-	double t2 = -cos_a * x + sin_a * y;
+    double t1 = sin_a * x + cos_a * y;
+    double t2 = -cos_a * x + sin_a * y;
+
+    sink += t1 + t2;
 }
 
-int main1()
-{
-	const int REPEAT_TIMES = 100000;
+int main() {
+    const int REPEAT_TIMES = 100000;
+    volatile double sink = 0.0;
 
-	const double MY_PROCESSOR_CLOCKS_PER_SEC = 1800000000;
-	unsigned __int64 time1;
-	unsigned __int64 time2;
+    auto start = std::chrono::steady_clock::now();
 
-	time1 = __rdtsc();
+    for (int i = 0; i < REPEAT_TIMES; i++)
+        calc_expressions(sink);
 
-	for (int i = 0; i < REPEAT_TIMES; i++)
-		calc_expressions();
+    double time = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
 
-	time2 = __rdtsc();
+    std::cout << "time (functions) = " << time << " s" << std::endl;
 
-	double time = (time2 - time1) / MY_PROCESSOR_CLOCKS_PER_SEC;
-	cout << "time = " << time << endl;
-
-	return 0;
+    return sink == 42.0; // никогда не истино; sink использован, предупреждения нет
 }

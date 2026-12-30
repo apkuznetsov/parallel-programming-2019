@@ -20,9 +20,9 @@ public class Buffer {
         locker.lock();
         try {
 
-            // ждать пока буфера не освободится:
-            if (bufferItemsNum == buffer.length) {
-                bufferNotEmpty.await();
+            // ждать, пока в буфере не освободится место:
+            while (bufferItemsNum == buffer.length) {
+                bufferNotFull.await();
             }
 
             buffer[writingToBufferIndex] = item;
@@ -34,7 +34,7 @@ public class Buffer {
                 writingToBufferIndex = 0;
             }
 
-            bufferNotFull.signalAll();
+            bufferNotEmpty.signalAll();
 
         } finally {
             locker.unlock();
@@ -47,9 +47,9 @@ public class Buffer {
 
             int item;
 
-            // ждать пока буфер не заполнится:
-            if (bufferItemsNum == 0) {
-                bufferNotFull.await();
+            // ждать, пока в буфере не появятся элементы:
+            while (bufferItemsNum == 0) {
+                bufferNotEmpty.await();
             }
 
             item = buffer[readingFromBufferIndex];
@@ -61,7 +61,7 @@ public class Buffer {
                 readingFromBufferIndex = 0;
             }
 
-            bufferNotEmpty.signalAll();
+            bufferNotFull.signalAll();
 
             return item;
 

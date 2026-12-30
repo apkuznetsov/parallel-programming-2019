@@ -25,7 +25,7 @@ public class ParallelFilesComparatorThread extends Thread {
             file1Line = file1.currLine();
             file2Line = file2.currLine();
 
-            isEndOfFiles = file1Line == null & file2Line == null;
+            isEndOfFiles = file1Line == null && file2Line == null;
             if (isEndOfFiles) {
                 break;
             }

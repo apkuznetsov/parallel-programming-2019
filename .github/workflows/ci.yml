@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, refactoring]
+  pull_request:
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [17, 21]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Compile labs 03-06
+        run: |
+          set -e
+          for lab in 03-producer-and-consumer 04-file-diff 05-finding-primes 06-n-body-problem; do
+            javac -d out/$lab $(find $lab/src -name '*.java')
+          done
+      - name: Smoke run labs 03-05 (reduced sizes)
+        run: |
+          set -e
+          java -cp out/03-producer-and-consumer Main 1000000 500000
+          java -cp out/03-producer-and-consumer SequentialMain 1000000 500000
+          java -cp out/04-file-diff Main
+          java -cp out/05-finding-primes Main seq 100000
+          java -cp out/05-finding-primes Main par 100000 4
+          java -cp out/05-finding-primes Main par 100000 8
+
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build lab 02
+        run: dotnet build 02-block-matrix-multiplication/lab.csproj -c Release
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lab 01
+        run: |
+          cmake -S 01-static-or-dynamic-array-test -B build01 -DCMAKE_BUILD_TYPE=Release
+          cmake --build build01 -j
+      - name: Run all four benchmarks
+        run: |
+          set -e
+          for x in static_creation dynamic_creation test1 test2; do ./build01/$x; done

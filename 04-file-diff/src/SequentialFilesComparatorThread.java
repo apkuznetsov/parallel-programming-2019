@@ -35,7 +35,7 @@ public class SequentialFilesComparatorThread extends Thread {
                     file2Line = null;
                 }
 
-                isEndOfFiles = file1Line == null & file2Line == null;
+                isEndOfFiles = file1Line == null && file2Line == null;
                 if (isEndOfFiles) {
                     break;
                 }

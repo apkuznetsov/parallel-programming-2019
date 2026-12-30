@@ -1,19 +1,27 @@
-import java.io.FileNotFoundException;
-import java.io.PrintWriter;
-import java.io.UnsupportedEncodingException;
+import java.util.SortedSet;
 
 public class Main {
 
-    private static final int LAST_NUMBER = 200_000_000;
-    private static final int THREADS_NUM = 56;
+    private static final int DEFAULT_LAST_NUMBER = 200_000_000;
+    private static final int DEFAULT_THREADS_NUM = 56;
 
-    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException {
+    public static void main(String[] args) {
 
-        PrintWriter writer = new PrintWriter("the-file-name.txt", "UTF-8");
-        //writer.print(SequentialFindingPrimes.primes(LAST_NUMBER));
-        SequentialFindingPrimes.primes(LAST_NUMBER);
+        final String mode = args.length > 0 ? args[0] : "seq";
+        final int lastNumber = args.length > 1 ? Integer.parseInt(args[1]) : DEFAULT_LAST_NUMBER;
+        final int threadsNum = args.length > 2 ? Integer.parseInt(args[2]) : DEFAULT_THREADS_NUM;
 
-        //PrintWriter writer = new PrintWriter("the-file-name.txt", "UTF-8");
-        //writer.print(ParallelFindingPrimes.primes(LAST_NUMBER, THREADS_NUM));
+        final int count;
+
+        switch (mode) {
+            case "seq" -> count = SequentialFindingPrimes.primes(lastNumber).size();
+            case "par" -> count = ParallelFindingPrimes.primes(lastNumber, threadsNum).size();
+            default -> {
+                System.out.println("usage: Main seq|par [lastNumber] [threadsNum]");
+                return;
+            }
+        }
+
+        System.out.println("count=" + count);
     }
 }

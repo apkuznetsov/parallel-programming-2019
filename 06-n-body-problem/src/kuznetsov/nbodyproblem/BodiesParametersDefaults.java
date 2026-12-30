@@ -1,4 +1,4 @@
-package kuznetsov.nobodyproblem;
+package kuznetsov.nbodyproblem;
 
 public class BodiesParametersDefaults {
 

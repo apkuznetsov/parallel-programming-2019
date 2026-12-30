@@ -1,40 +1,42 @@
-﻿namespace lab
+using System.Numerics;
+
+namespace lab
 {
-    public class IntBlockArrays
+    public static class BlockArrays<T> where T : INumber<T>
     {
-        public static int[,] MultByBlockMethod(int[,] a, int[,] b, int blockSize, int currBlockSize, int startRowA, int startColA, int startRowB, int startColB)
+        public static T[,] MultByBlockMethod(T[,] a, T[,] b, int blockSize, int currBlockSize, int startRowA, int startColA, int startRowB, int startColB)
         {
             if (blockSize == currBlockSize)
                 return MultByClassicMethod(a, b, currBlockSize, startRowA, startColA, startRowB, startColB);
 
             int newBlockSize = currBlockSize / 2;
-            int[,] c11 = SumBlockSizeSquareArrs(
+            T[,] c11 = SumBlockSizeSquareArrs(
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA, startColA, startRowB, startColB),
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA, startColA + newBlockSize, startRowB + newBlockSize, startColB));
 
-            int[,] c12 = SumBlockSizeSquareArrs(
+            T[,] c12 = SumBlockSizeSquareArrs(
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA, startColA, startRowB, startColB + newBlockSize),
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA, startColA + newBlockSize, startRowB + newBlockSize, startColB + newBlockSize));
 
-            int[,] c21 = SumBlockSizeSquareArrs(
+            T[,] c21 = SumBlockSizeSquareArrs(
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA + newBlockSize, startColA, startRowB, startColB),
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA + newBlockSize, startColA + newBlockSize, startRowB + newBlockSize, startColB));
 
-            int[,] c22 = SumBlockSizeSquareArrs(
+            T[,] c22 = SumBlockSizeSquareArrs(
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA + newBlockSize, startColA, startRowB, startColB + newBlockSize),
                 MultByBlockMethod(a, b, blockSize, newBlockSize, startRowA + newBlockSize, startColA + newBlockSize, startRowB + newBlockSize, startColB + newBlockSize));
 
             return JoinBlockSizeSquareArr(c11, c12, c21, c22);
         }
 
-        private static int[,] MultByClassicMethod(int[,] a, int[,] b, int blockSize, int startRowA, int startColA, int startRowB, int startColB)
+        private static T[,] MultByClassicMethod(T[,] a, T[,] b, int blockSize, int startRowA, int startColA, int startRowB, int startColB)
         {
-            int[,] c = new int[blockSize, blockSize];
+            T[,] c = new T[blockSize, blockSize];
 
             for (int y = 0; y < blockSize; y++)
                 for (int x = 0; x < blockSize; x++)
                 {
-                    c[y, x] = 0;
+                    c[y, x] = T.Zero;
 
                     for (int k = 0; k < blockSize; k++)
                         c[y, x] += a[y + startRowA, k + startColA] * b[k + startRowB, x + startColB];
@@ -43,10 +45,10 @@
             return c;
         }
 
-        private static int[,] SumBlockSizeSquareArrs(int[,] a, int[,] b)
+        private static T[,] SumBlockSizeSquareArrs(T[,] a, T[,] b)
         {
             int blockSize = a.GetLength(0);
-            int[,] c = new int[blockSize, blockSize];
+            T[,] c = new T[blockSize, blockSize];
 
             for (int y = 0; y < blockSize; y++)
                 for (int x = 0; x < blockSize; x++)
@@ -55,10 +57,10 @@
             return c;
         }
 
-        private static int[,] JoinBlockSizeSquareArr(int[,] c11, int[,] c12, int[,] c21, int[,] c22)
+        private static T[,] JoinBlockSizeSquareArr(T[,] c11, T[,] c12, T[,] c21, T[,] c22)
         {
             int blockSize = c11.GetLength(0) * 2;
-            int[,] c = new int[blockSize, blockSize];
+            T[,] c = new T[blockSize, blockSize];
 
             for (int y = 0; y < blockSize; y++)
                 for (int x = 0; x < blockSize; x++)

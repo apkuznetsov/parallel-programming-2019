@@ -13,7 +13,7 @@ public class Main {
 
     public static void main(String[] args) throws InterruptedException, IOException {
 
-        System.out.println("Лабораторная работа №.\n" +
+        System.out.println("Лабораторная работа №4.\n" +
                 "Синхронизация параллельных процессов. Сравнение файлов\n" +
                 "Выполнил студент группы 6138 Кузнецов А.П.\n");
 

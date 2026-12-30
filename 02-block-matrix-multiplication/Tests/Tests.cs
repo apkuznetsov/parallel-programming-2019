@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace lab.Tests
 {
@@ -35,15 +35,14 @@ namespace lab.Tests
                 int[,] arr1 = Arrays.CreateRandNumsIntArr(testArrSizes[index], testArrSizes[index]);
                 int[,] arr2 = Arrays.CreateRandNumsIntArr(testArrSizes[index], testArrSizes[index]);
 
-                Stopwatch stopwatchForClassic = new Stopwatch();
-                stopwatchForClassic.Start();
+                Stopwatch stopwatchForTranspose = new Stopwatch();
+                stopwatchForTranspose.Start();
 
-                Arrays.Transpose(arr2);
-                Arrays.MultByClassicMethod(arr1, arr2);
+                Arrays.MultByTransposeMethod(arr1, arr2);
 
-                stopwatchForClassic.Stop();
+                stopwatchForTranspose.Stop();
 
-                resultsInSecs[index] = stopwatchForClassic.Elapsed.TotalSeconds;
+                resultsInSecs[index] = stopwatchForTranspose.Elapsed.TotalSeconds;
             }
 
             return resultsInSecs;
