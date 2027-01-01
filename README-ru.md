@@ -3,6 +3,7 @@
 [![CI](https://github.com/apkuznetsov/parallel-programming-2019/actions/workflows/ci.yml/badge.svg)](https://github.com/apkuznetsov/parallel-programming-2019/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](01-static-or-dynamic-array-test/README.md) [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](02-block-matrix-multiplication/README.md) [![Java 16+](https://img.shields.io/badge/Java-16%2B-orange?logo=openjdk&logoColor=white)](#требования)
+[![Live demo](https://img.shields.io/badge/Live%20demo-N--body%20on%20GitHub%20Pages-blue?logo=githubpages&logoColor=white)](https://apkuznetsov.github.io/parallel-programming-2019/)
 
 [English version](README.md)
 
@@ -20,6 +21,10 @@
 | 06 | Задача N тел | Java / Swing | аккумуляторы сил по потокам, детерминированная редукция, фиксированный пул | [README](06-n-body-problem/README.md) |
 
 ## Демо (лабораторная 06)
+
+🌐 **[Интерактивная браузерная версия](https://apkuznetsov.github.io/parallel-programming-2019/#demo)** —
+та же лаба в виде JavaScript-близнеца: Canvas + Web Workers, фиксированный пул потоков,
+перепоточные аккумуляторы сил, детерминированная редукция и живой бенчмарк масштабирования.
 
 Последовательный прогон:
 
@@ -98,6 +103,7 @@ cd 06-n-body-problem && java -cp ../out06 kuznetsov.nbodyproblemgui.Main
 05-finding-primes/                Java
 06-n-body-problem/                Java + Swing (основная работа)
 about/                            демо-GIF, галерея, скриншот настроек
+docs/                             исходники сайта GitHub Pages: витрина + браузерное демо
 ```
 
 ## Лицензия
