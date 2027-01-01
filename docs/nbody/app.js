@@ -293,6 +293,9 @@
     elThreads.appendChild(o);
   }
   elThreads.value = threads;
+  // Belt and braces: label the freshly created options even if the initial
+  // i18n pass happened before this script ran (script order / caching).
+  if (window.I18N) window.I18N.apply();
 
   elPreset.addEventListener('change', () => { presetKey = elPreset.value; applyN(core.PRESETS[presetKey].maxN >= 1200 ? 1200 : core.PRESETS[presetKey].maxN); });
   elN.addEventListener('input', () => { n = +elN.value; elNVal.textContent = n; });
