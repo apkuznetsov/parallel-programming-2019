@@ -124,7 +124,7 @@ input[type=range] { accent-color: var(--accent); }
 /* ---------- gallery ---------- */
 .gal-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .gal-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
-.gal-card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: contain; background: var(--nb-bg); }
+.gal-card img { width: 100%; height: auto; display: block; }
 .gal-card figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
 
 /* ---------- labs ---------- */

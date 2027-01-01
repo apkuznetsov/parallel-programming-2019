@@ -41,7 +41,9 @@ Simulation settings (window size, bodies, step, threads) are read from `settings
 
 ### N-body gallery
 
-All scenes were rendered with the same lab-06 engine; every initial velocity is analytic
+The first five scenes were rendered with the same lab-06 engine; the cloud is rendered by its
+JavaScript twin from the live browser demo (identical physics, bit-for-bit deterministic
+reduction). Every initial velocity is analytic or virialized
 (circular Keplerian speed, virialized dispersion, Chencin–Montgomery choreography):
 
 | Differentially rotating dust disk — spiral winding | Counter-rotating rings around a core |
@@ -49,8 +51,8 @@ All scenes were rendered with the same lab-06 engine; every initial velocity is 
 | ![](about/gallery/nbody-disk.gif) | ![](about/gallery/nbody-rings.gif) |
 | **Equal-mass binary + circumbinary disk** | **Collision of two star clusters (tidal tails)** |
 | ![](about/gallery/nbody-binary.gif) | ![](about/gallery/nbody-collide.gif) |
-| **Figure-eight: three-body choreography** | |
-| ![](about/gallery/nbody-eight.gif) | |
+| **Figure-eight: three-body choreography** | **Random cloud: collapse and bounce (JS twin)** |
+| ![](about/gallery/nbody-eight.gif) | ![](about/gallery/nbody-cloud.gif) |
 
 ## Requirements
 
