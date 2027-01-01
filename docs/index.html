@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-body &amp; six parallel labs — C++, C#, Java</title>
+<meta name="description" content="Interactive browser demo of a deterministic multi-threaded N-body simulation plus six parallel-programming labs in C++17, C# (.NET 8) and Java, with a gallery of scenes rendered by the original Java/Swing engine.">
+<meta property="og:title" content="Parallel Programming: Six Labs — live N-body demo">
+<meta property="og:description" content="A deterministic multi-threaded N-body simulation running on Web Workers, right in your browser. Plus five more parallel-programming labs in C++, C# and Java.">
+<meta property="og:image" content="assets/nbody-disk.gif">
+<link rel="stylesheet" href="styles.css">
+<script defer src="site.js"></script>
+<script defer src="nbody/core.js"></script>
+<script defer src="nbody/app.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand">parallel-programming-2019 <span class="dim">/ six labs</span></span>
+    <span class="spacer"></span>
+    <span class="lang-switch">
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="ru" type="button">RU</button>
+    </span>
+    <a class="btn primary" href="https://github.com/apkuznetsov/parallel-programming-2019">GitHub</a>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <h1>Parallel Programming:<br>Six Labs in C++, C# and Java</h1>
+  <p class="sub" data-i18n="hero.subtitle"></p>
+  <div class="chips">
+    <span class="chip"><b>C++17</b> · CMake</span>
+    <span class="chip"><b>C#</b> · .NET 8</span>
+    <span class="chip"><b>Java</b> · 16+</span>
+    <span class="chip">Apache-2.0</span>
+    <span class="chip"><a href="https://github.com/apkuznetsov/parallel-programming-2019/actions/workflows/ci.yml">CI</a> passing</span>
+  </div>
+  <a class="btn primary" href="https://github.com/apkuznetsov/parallel-programming-2019" data-i18n="cta.repo"></a>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 data-i18n="demo.title"></h2>
+    <p class="lead" data-i18n="demo.intro"></p>
+    <div class="demo-card">
+      <canvas id="nb-canvas" width="960" height="600"></canvas>
+      <div class="controls">
+        <div class="ctl"><label for="nb-preset" data-i18n="ctrl.preset"></label><select id="nb-preset"></select></div>
+        <div class="ctl"><label for="nb-n"><span data-i18n="ctrl.bodies"></span> — <output id="nb-n-val"></output></label><input id="nb-n" type="range" min="100" max="6000" step="50" value="1200"></div>
+        <div class="ctl"><label for="nb-threads" data-i18n="ctrl.threads"></label><select id="nb-threads"></select></div>
+        <div class="ctl"><label for="nb-speed" data-i18n="ctrl.speed"></label><input id="nb-speed" type="range" min="1" max="6" step="1" value="2"></div>
+        <div class="ctl check"><input id="nb-trails" type="checkbox"><label for="nb-trails" data-i18n="ctrl.trails"></label></div>
+        <div class="ctl buttons">
+          <button id="nb-run" class="btn" type="button" data-i18n="pause"></button>
+          <button id="nb-reset" class="btn" type="button" data-i18n="btn.reset"></button>
+        </div>
+      </div>
+      <div id="nb-hud"></div>
+    </div>
+    <div class="demo-card">
+      <div class="ctl buttons" style="margin-bottom:4px">
+        <button id="nb-bench" class="btn primary" type="button" data-i18n="btn.run"></button>
+      </div>
+      <h3 style="margin:10px 0 4px;font-size:16px" data-i18n="demo.benchTitle"></h3>
+      <div id="nb-bench-out"></div>
+    </div>
+    <p class="lead" data-i18n="demo.hint"></p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 data-i18n="gallery.title"></h2>
+    <p class="lead" data-i18n="gallery.note"></p>
+    <div class="gal-grid">
+      <figure class="gal-card"><img src="assets/nbody-disk.gif" alt="" loading="lazy"><figcaption data-i18n="g.disk"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/nbody-rings.gif" alt="" loading="lazy"><figcaption data-i18n="g.rings"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/nbody-binary.gif" alt="" loading="lazy"><figcaption data-i18n="g.binary"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/nbody-collide.gif" alt="" loading="lazy"><figcaption data-i18n="g.collide"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/nbody-eight.gif" alt="" loading="lazy"><figcaption data-i18n="g.eight"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/n-body-problem-sequential.gif" alt="" loading="lazy"><figcaption data-i18n="g.seq"></figcaption></figure>
+      <figure class="gal-card"><img src="assets/n-body-problem-parallel.gif" alt="" loading="lazy"><figcaption data-i18n="g.par"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap">
+    <h2 data-i18n="labs.title"></h2>
+    <p class="lead" data-i18n="labs.sub"></p>
+    <div class="lab-grid">
+      <div class="lab-card">
+        <span class="num">LAB 01</span><h3 data-i18n="lab1.t"></h3>
+        <span class="stack">C++17 · CMake</span>
+        <p data-i18n="lab1.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/01-static-or-dynamic-array-test" data-i18n="labs.source"></a>
+      </div>
+      <div class="lab-card">
+        <span class="num">LAB 02</span><h3 data-i18n="lab2.t"></h3>
+        <span class="stack">C# · .NET 8</span>
+        <p data-i18n="lab2.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/02-block-matrix-multiplication" data-i18n="labs.source"></a>
+      </div>
+      <div class="lab-card">
+        <span class="num">LAB 03</span><h3 data-i18n="lab3.t"></h3>
+        <span class="stack">Java</span>
+        <p data-i18n="lab3.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/03-producer-and-consumer" data-i18n="labs.source"></a>
+      </div>
+      <div class="lab-card">
+        <span class="num">LAB 04</span><h3 data-i18n="lab4.t"></h3>
+        <span class="stack">Java</span>
+        <p data-i18n="lab4.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/04-file-diff" data-i18n="labs.source"></a>
+      </div>
+      <div class="lab-card">
+        <span class="num">LAB 05</span><h3 data-i18n="lab5.t"></h3>
+        <span class="stack">Java</span>
+        <p data-i18n="lab5.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/05-finding-primes" data-i18n="labs.source"></a>
+      </div>
+      <div class="lab-card">
+        <span class="num">LAB 06 · MAIN</span><h3 data-i18n="lab6.t"></h3>
+        <span class="stack">Java · Swing</span>
+        <p data-i18n="lab6.d"></p>
+        <a class="src" href="https://github.com/apkuznetsov/parallel-programming-2019/tree/main/06-n-body-problem" data-i18n="labs.source"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2 data-i18n="build.title"></h2>
+    <p class="lead" data-i18n="build.note"></p>
+<pre class="code"><span class="c"># 01 — C++ microbenchmarks</span>
+cmake -S 01-static-or-dynamic-array-test -B build01 -DCMAKE_BUILD_TYPE=Release
+cmake --build build01 -j
+
+<span class="c"># 02 — C# matrix benchmarks</span>
+<span class="k">dotnet</span> run --project 02-block-matrix-multiplication
+
+<span class="c"># 06 — N-body GUI (reads settings.xml)</span>
+<span class="k">javac</span> -d out06 $(find 06-n-body-problem/src -name '*.java')
+cd 06-n-body-problem &amp;&amp; java -cp ../out06 kuznetsov.nbodyproblemgui.Main</pre>
+    <p><a href="https://github.com/apkuznetsov/parallel-programming-2019#build--run" data-i18n="build.full"></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer.license"></span>
+    <span data-i18n="footer.site"></span>
+    <span class="spacer"></span>
+    <a href="https://github.com/apkuznetsov/parallel-programming-2019">apkuznetsov/parallel-programming-2019</a>
+  </div>
+</footer>
+
+</body>
+</html>
