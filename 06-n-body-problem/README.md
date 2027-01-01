@@ -12,10 +12,17 @@ renders the moving bodies in a window for a simulated duration.
 
 ## Demo
 
-Sequential: ![](../about/n-body-problem-sequential.gif) &nbsp;&nbsp;
-Parallel: ![](../about/n-body-problem-parallel.gif)
+Sequential run:
 
-Settings file contents: ![](../about/n-body-problem-settings.png)
+![](../about/n-body-problem-sequential.gif)
+
+Parallel run:
+
+![](../about/n-body-problem-parallel.gif)
+
+Settings file contents:
+
+![](../about/n-body-problem-settings.png)
 
 More scenes rendered with this engine (disk, counter-rotating rings, cluster collision,
 binary + circumbinary disk, figure-eight choreography): see the
