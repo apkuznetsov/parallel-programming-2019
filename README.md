@@ -3,6 +3,7 @@
 [![CI](https://github.com/apkuznetsov/parallel-programming-2019/actions/workflows/ci.yml/badge.svg)](https://github.com/apkuznetsov/parallel-programming-2019/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](01-static-or-dynamic-array-test/README.md) [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](02-block-matrix-multiplication/README.md) [![Java 16+](https://img.shields.io/badge/Java-16%2B-orange?logo=openjdk&logoColor=white)](#requirements)
+[![Live demo](https://img.shields.io/badge/Live%20demo-N--body%20on%20GitHub%20Pages-blue?logo=githubpages&logoColor=white)](https://apkuznetsov.github.io/parallel-programming-2019/)
 
 [Русская версия](README-ru.md)
 
@@ -20,6 +21,10 @@ algorithms and thread-pool engineering in a real-time simulation.
 | 06 | N-body problem | Java / Swing | per-thread force accumulators, deterministic reduction, fixed pool | [README](06-n-body-problem/README.md) |
 
 ## Demo (lab 06)
+
+🌐 **[Interactive browser version](https://apkuznetsov.github.io/parallel-programming-2019/#demo)** —
+the same lab as a JavaScript twin on Canvas + Web Workers: fixed thread pool, per-thread force
+accumulators, deterministic reduction, with a live thread-scaling benchmark.
 
 Sequential run:
 
@@ -98,6 +103,7 @@ cd 06-n-body-problem && java -cp ../out06 kuznetsov.nbodyproblemgui.Main
 05-finding-primes/                Java
 06-n-body-problem/                Java + Swing (main lab)
 about/                            demo GIFs, gallery, settings screenshot
+docs/                             GitHub Pages source: showcase site + the browser demo
 ```
 
 ## License
