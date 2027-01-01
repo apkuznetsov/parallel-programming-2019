@@ -34,7 +34,6 @@ const I18N_D = {
     'g.collide': 'Collision of two star clusters (tidal tails)',
     'g.eight': 'Figure-eight: three-body choreography',
     'g.seq': 'Original Swing app, sequential run',
-    'g.par': 'Original Swing app, parallel run (threadsNum from settings.xml)',
     'labs.title': 'The six labs',
     'labs.sub': 'Each card links to the lab’s own README: task, build commands, synchronization details and notes on what was fixed during the refactoring pass.',
     'lab1.t': 'Static vs dynamic arrays',
@@ -88,7 +87,6 @@ const I18N_D = {
     'g.collide': 'Столкновение двух звёздных скоплений (приливные хвосты)',
     'g.eight': 'Восьмёрка: трёхтельная хореография',
     'g.seq': 'Исходное Swing-приложение, последовательный прогон',
-    'g.par': 'Исходное Swing-приложение, параллельный прогон (threadsNum из settings.xml)',
     'labs.title': 'Шесть лабораторных',
     'labs.sub': 'Каждая карточка ведёт в README лабы: задание, команды сборки, детали синхронизации и заметки о том, что было исправлено при рефакторинге.',
     'lab1.t': 'Статический против динамического массива',
@@ -152,9 +150,12 @@ const I18N_D = {
     if (b) apply(b.dataset.lang);
   });
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => apply());
-  } else {
+  // Deferred scripts run while readyState is 'interactive': applying right
+  // away would skip the options app.js creates afterwards. DOMContentLoaded
+  // fires after every defer script, so elements — static or JS-made — exist.
+  if (document.readyState === 'complete') {
     apply();
+  } else {
+    document.addEventListener('DOMContentLoaded', () => apply());
   }
 })();
